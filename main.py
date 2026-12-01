@@ -28,7 +28,7 @@ class Racer:
         if bar is None:
             return []
         p = int(bar['c'])
-        old = self.closes[-1] if self.closes else p
+        previous_close = self.closes[-1] if self.closes else p
         self.closes.append(p)
         self.closes = self.closes[-300:]
         for n in (8, 21, 36, 96):
@@ -50,7 +50,7 @@ class Racer:
         if batch['seq'] < self.hello.get('warmup_bars', 0) or len(self.closes) < 31:
             return []
 # BTC 24h paper race bot: maximise PnL on paper capital.
-        if p == old:
+        if p == previous_close:
             return []
         def ret(n):
             a = self.closes[max(0, len(self.closes) - n - 1)]
@@ -67,7 +67,7 @@ class Racer:
         drop = (high120 - p) * 10000 // high120
         # Confirm a sharp dip has reversed, but refuse an extended one-bar chase.
         rebound = (drop >= 100 and r15 >= 0 and r60 < 0 and r5 >= 10
-                   and r3 >= 20 and p >= old
+                   and r3 >= 20 and p >= previous_close
                    and 0 <= (p - e8) * 10000 // e8 <= 25)
         if qty:
             fade = (self.peak - p) * 10000 // self.peak
