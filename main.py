@@ -63,8 +63,8 @@ class Racer:
         # Participate in established multi-hour strength without chasing a burst.
         trend = (spread >= 3 and r60 >= 0 and r120 >= 0
                  and r240 >= 0 and p >= e21)
-        high120 = max(self.closes[-120:])
-        drop = (high120 - p) * 10000 // high120
+        recent_high = max(self.closes[-120:])
+        drop = (recent_high - p) * 10000 // recent_high
         # Confirm a sharp dip has reversed, but refuse an extended one-bar chase.
         rebound = (drop >= 100 and r15 >= 0 and r60 < 0 and r5 >= 10
                    and r3 >= 20 and p >= previous_close
