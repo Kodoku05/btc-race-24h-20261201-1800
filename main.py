@@ -49,7 +49,7 @@ class Racer:
         self.previous_qty = qty
         if batch['seq'] < self.hello.get('warmup_bars', 0) or len(self.closes) < 31:
             return []
-        # Flat closes add time to trend estimates but provide no new trade trigger.
+# BTC 24h paper race: maximise PnL.
         if p == old:
             return []
         def ret(n):
